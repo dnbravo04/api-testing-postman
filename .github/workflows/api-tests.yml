@@ -1,0 +1,31 @@
+name: API tests (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 12 * * 1" # lunes 7:00 a. m. hora Colombia: detecta cambios en la API
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Suite principal (smoke, auth, CRUD, seguridad, defectos conocidos)
+        run: npm test
+      - name: Suite data-driven (CSV)
+        if: always()
+        run: npm run test:data
+      - name: Publicar reportes HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-newman
+          path: reports/

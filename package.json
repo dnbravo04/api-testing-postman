@@ -1,0 +1,14 @@
+{
+  "name": "api-testing-postman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suite de pruebas de API con Postman + Newman sobre Restful Booker",
+  "scripts": {
+    "test": "newman run collections/restful-booker.postman_collection.json -e collections/restful-booker.postman_environment.json --folder \"01 · Salud del servicio\" --folder \"02 · Autenticación\" --folder \"03 · Flujo CRUD de reservas\" --folder \"04 · Seguridad y casos negativos\" --folder \"05 · Defectos conocidos\" -r cli,htmlextra --reporter-htmlextra-export reports/reporte.html --reporter-htmlextra-title \"Restful Booker — Reporte de pruebas\"",
+    "test:data": "newman run collections/restful-booker.postman_collection.json -e collections/restful-booker.postman_environment.json --folder \"06 · Data-driven (CSV)\" -d data/reservas.csv -r cli,htmlextra --reporter-htmlextra-export reports/reporte-data.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

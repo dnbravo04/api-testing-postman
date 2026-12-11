@@ -1,0 +1,5 @@
+firstname,lastname,totalprice,depositpaid,checkin,checkout,additionalneeds
+Lucia,Gomez,95,true,2027-04-01,2027-04-03,Breakfast
+Andres,Rojas,0,false,2027-04-10,2027-04-11,None
+Mariana,Lopez,1500,true,2027-05-01,2027-05-15,Airport transfer
+Jose,Peña,320,false,2027-06-20,2027-06-22,Late checkout
